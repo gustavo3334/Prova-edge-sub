@@ -1,0 +1,132 @@
+ README – Sistema IoT para Monitoramento Ambiental
+ 1. Descrição do Problema
+
+Ambientes de trabalho muitas vezes sofrem com temperatura inadequada, umidade desconfortável e iluminação insuficiente, fatores que afetam diretamente:
+
+produtividade
+
+foco e concentração
+
+saúde e bem-estar
+
+conforto térmico
+
+desempenho geral
+
+Além disso, a maioria dos ambientes corporativos não possui monitoramento em tempo real, nem automações que reajam às mudanças no ambiente. Isso significa que decisões importantes dependem de percepção humana, tornando o processo ineficiente e impreciso.
+
+Com o avanço do Futuro do Trabalho, torna-se essencial implementar soluções acessíveis que unam:
+
+sensores inteligentes
+
+edge computing
+
+automação
+
+análise de dados em tempo real
+
+Para melhorar o ambiente, evitar desperdícios e aumentar a performance humana.
+
+ 2. Visão Geral da Solução
+
+Este projeto apresenta um sistema IoT baseado no ESP32, que monitora continuamente temperatura, umidade e luminosidade, enviando os dados para um dashboard em tempo real via MQTT. Além disso, permite controle remoto de atuadores como LEDs, buzzer e servo motor.
+
+✔ O sistema é composto por:
+
+ESP32-S3 DevKit
+
+Sensor DHT22 (temperatura e umidade)
+
+Servo motor (automação – ex.: abertura de janela)
+
+LEDs (indicação visual)
+
+Buzzer (alarme sonoro)
+
+Node-RED Dashboard para exibição e controle
+
+Comunicação MQTT com broker público HiveMQ
+
+📡 Comunicação MQTT
+
+Publica dados em:
+meuProjeto/dados
+
+Recebe comandos em:
+meuProjeto/controle
+
+Formato de envio (JSON):
+
+{
+  "temperatura": 25.7,
+  "umidade": 58.2
+}
+
+📊 Dashboard Node-RED
+
+O dashboard apresenta:
+
+Gauge de temperatura
+
+Gauge de umidade
+
+Gauge de luminosidade
+
+Gráfico histórico
+
+Botões de controle remoto
+
+ligar/desligar LED
+
+acionar servo
+
+tocar buzzer
+
+
+
+ 3. Instruções para Simular no Wokwi
+1 Acessar o projeto
+
+Abra o link: https://wokwi.com/projects/449014463517059073
+
+👉 (cole aqui o seu link do Wokwi)
+
+2️⃣ Executar o simulador
+
+Clique em Run
+
+O ESP32 irá conectar automaticamente ao WiFi simulado
+
+A cada 2 segundos os dados serão enviados via MQTT
+
+Os valores aparecerão no dashboard do Node-RED
+
+3️⃣ Rodar o Node-RED
+
+Inicie o Node-RED:
+
+node-red
+
+
+Abra no navegador:
+👉 http://localhost:1880/ui
+
+Veja o dashboard exibindo os dados em tempo real
+
+Envie comandos e observe o ESP32 reagindo no Wokwi
+
+4️⃣ Testar a automação
+
+No dashboard, clique:
+
+Ligar LED
+
+Desligar LED
+
+Tocar buzzer
+
+Abrir servo (servo_open)
+
+Fechar servo (servo_close)
+
+O ESP32 reage instantaneamente via MQTT.
